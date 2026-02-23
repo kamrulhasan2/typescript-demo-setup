@@ -10,8 +10,11 @@ const port = config_1.configEnv.port;
 (function main() {
     try {
         const server = http_1.default.createServer(app_1.default);
+        //swagger doc setup
         (0, config_1.swaggerDocSetup)(app_1.default);
         console.log(`Swagger Doc is ready on: http://localhost:${port}/api-docs`);
+        //Database connect
+        (0, config_1.connectDB)();
         server.listen(port, () => {
             console.log(`Server is lisiting on : ${port}`);
         });

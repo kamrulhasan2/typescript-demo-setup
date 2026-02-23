@@ -5,10 +5,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const utils_1 = require("./utils");
+const middleware_1 = require("./middleware");
+//create express app
 const app = (0, express_1.default)();
+//setup middleware
 app.use(express_1.default.json());
 app.use(express_1.default.text());
 app.use(express_1.default.urlencoded({ extended: false }));
+//call default all middleware
+(0, middleware_1.applyMiddleware)(app);
 app.get('/health', (_req, res) => {
     res.status(200).json({
         code: 200,

@@ -8,5 +8,6 @@ const dotenv_1 = __importDefault(require("dotenv"));
 dotenv_1.default.config();
 exports.configEnv = {
     port: Number(process.env.PORT) || 4001,
-    nodeEnv: process.env.NODE_ENV || 'development'
+    nodeEnv: process.env.NODE_ENV || 'development',
+    mongoUrl: process.env.MONGODB_URL || ''
 };
