@@ -1,4 +1,5 @@
 import {Request, Response, NextFunction} from 'express';
+import logger from './logger';
 
 export interface AppError extends Error {
     status?: number
@@ -10,7 +11,7 @@ const globalErrorHandler =(
     res: Response,
     _next: NextFunction
 )=> {
-    console.error(err);
+    logger.error(err.message, err);
     res.status(err.status || 500).json({
         message: err.message || `Internal Server Error`
     })
